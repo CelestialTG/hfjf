@@ -450,7 +450,20 @@ export const ITEMS: PixelItemDef[] = [
   ...BLOCK_DEFS.map((b) => ({ ...b, palette: {}, rows: [] })),
 ];
 
+const REAL_ITEM_KEYS: Record<string, string> = {
+  diamond_sword: 'item:diamond_sword',
+  enchanted_apple: 'item:enchanted_apple',
+  snowball: 'item:snowball',
+  powder_bucket: 'item:powder_bucket',
+  winter_key: 'item:winter_key',
+};
+
 export function getItemCanvas(id: string): HTMLCanvasElement {
+  const rk = REAL_ITEM_KEYS[id];
+  if (rk) {
+    const real = drawReal(rk, 128);
+    if (real) return real;
+  }
   const flat = [SWORD, APPLE, SNOWBALL, BUCKET, KEY].find((i) => i.id === id);
   if (flat) return renderPixelItem(flat, 8);
   const maker = blockCanvas[id];
@@ -459,6 +472,11 @@ export function getItemCanvas(id: string): HTMLCanvasElement {
 }
 
 export function getItemDataURL(id: string): string {
+  // Prefer serving the real PNG straight to <img> (crisp, no canvas round-trip)
+  const rk = REAL_ITEM_KEYS[id];
+  if (rk) return REAL_FILES[rk];
+  const blockFile = blockCanvas[id] ? REAL_FILES[`block:${id === 'snow_block' ? 'snow' : id}`] : undefined;
+  if (blockFile) return blockFile;
   return getItemCanvas(id).toDataURL();
 }
 

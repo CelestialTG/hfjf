@@ -90,10 +90,13 @@ function Slot({ slot, selected, onSelect, index }: {
           </span>
         )}
       </button>
-      {/* Minecraft tooltip */}
+      {/* Minecraft tooltip (opens downward for the first row so it never covers the panel header) */}
       <div
         role="tooltip"
-        className="mc-tooltip pointer-events-none absolute bottom-full left-1/2 z-30 mb-2 hidden w-56 -translate-x-1/2 rounded-lg p-3 group-hover:block group-focus-within:block"
+        className={cn(
+          'mc-tooltip pointer-events-none absolute left-1/2 z-30 hidden w-56 -translate-x-1/2 rounded-lg p-3 group-hover:block group-focus-within:block',
+          index < 9 ? 'top-full mt-2' : 'bottom-full mb-2',
+        )}
       >
         <p className="text-sm font-bold text-[#ffd94d]">{def.name}</p>
         <p className="mt-1 text-xs italic leading-snug text-[#b9a5ff]">{def.lore}</p>
