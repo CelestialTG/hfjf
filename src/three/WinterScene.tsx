@@ -4,10 +4,10 @@
 /* framings as the visitor scrolls (scroll storytelling). Everything  */
 /* is procedural geometry + generated textures: no external models.   */
 /* ------------------------------------------------------------------ */
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { blockTextures, softDiscTexture } from '../lib/pixel';
+import { blockTextures, preloadGameTextures, softDiscTexture } from '../lib/pixel';
 import type { QualityTier } from '../lib/hooks';
 
 export interface GiftHover {

@@ -22,6 +22,61 @@ function makeCanvas(size: number) {
 
 const texCache = new Map<string, HTMLCanvasElement>();
 
+/* ------------------------------------------------------------------ */
+/* Real vanilla Minecraft textures (extracted game assets, 1.21.4).    */
+/* Loaded once at boot; every getter prefers them and falls back to   */
+/* the procedural generation below if a file is unavailable.           */
+/* ------------------------------------------------------------------ */
+
+const REAL_FILES: Record<string, string> = {
+  'item:diamond_sword': '/textures/items/diamond_sword.png',
+  'item:enchanted_apple': '/textures/items/enchanted_golden_apple.png',
+  'item:snowball': '/textures/items/snowball.png',
+  'item:powder_bucket': '/textures/items/powder_snow_bucket.png',
+  'item:winter_key': '/textures/items/trial_key.png',
+  'block:ice': '/textures/blocks/ice.png',
+  'block:packed_ice': '/textures/blocks/packed_ice.png',
+  'block:blue_ice': '/textures/blocks/blue_ice.png',
+  'block:snow': '/textures/blocks/snow.png',
+  'block:oak_planks': '/textures/blocks/oak_planks.png',
+  'block:oak_log': '/textures/blocks/oak_log.png',
+  'block:spruce_leaves': '/textures/blocks/spruce_leaves.png',
+  'block:stone_bricks': '/textures/blocks/stone_bricks.png',
+};
+
+const realImages = new Map<string, HTMLImageElement>();
+let preloadPromise: Promise<void> | null = null;
+
+export function preloadGameTextures(): Promise<void> {
+  if (preloadPromise) return preloadPromise;
+  preloadPromise = Promise.all(
+    Object.entries(REAL_FILES).map(
+      ([key, url]) =>
+        new Promise<void>((resolve) => {
+          const img = new Image();
+          img.onload = () => { realImages.set(key, img); resolve(); };
+          img.onerror = () => resolve();
+          img.src = url;
+        }),
+    ),
+  ).then(() => undefined);
+  return preloadPromise;
+}
+
+function drawReal(key: string, size: number): HTMLCanvasElement | null {
+  const img = realImages.get(key);
+  if (!img) return null;
+  const cacheKey = `real:${key}:${size}`;
+  const hit = texCache.get(cacheKey);
+  if (hit) return hit;
+  const c = makeCanvas(size);
+  const ctx = c.getContext('2d')!;
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(img, 0, 0, size, size);
+  texCache.set(cacheKey, c);
+  return c;
+}
+
 /** Noisy pixel-block texture (16x16 cells) — ice, snow, leaves... */
 function noisyTexture(
   key: string,
@@ -185,14 +240,14 @@ export function softDiscTexture(inner = 'rgba(255,255,255,1)', outer = 'rgba(255
 }
 
 export const blockTextures = {
-  get ice() { return noisyTexture('ice', ['#a9d6f2', '#9ccbe9', '#b9e0f6', '#ffffff'], [55, 25, 15, 5], 101); },
-  get packedIce() { return noisyTexture('packedice', ['#79a6dd', '#6d9bd4', '#87b4e4', '#cfe6fb'], [45, 30, 18, 7], 202); },
-  get blueIce() { return noisyTexture('blueice', ['#3f6fd0', '#4d80dc', '#2c55a8', '#7aa8ee'], [40, 30, 20, 10], 303); },
-  get snowBlock() { return noisyTexture('snowblock', ['#f4f9fb', '#ffffff', '#e9f1f6', '#ddeaf2'], [50, 30, 15, 5], 404); },
-  get spruceLeaves() { return noisyTexture('spruce', ['#244430', '#2e5a3c', '#1b3527', '#3a6b4a', '#eef6fb'], [38, 28, 22, 10, 2], 505); },
-  get planks() { return planksTexture(); },
-  get log() { return logTexture(); },
-  get stoneBrick() { return stoneBrickTexture(); },
+  get ice() { return drawReal('block:ice', 64) ?? noisyTexture('ice', ['#a9d6f2', '#9ccbe9', '#b9e0f6', '#ffffff'], [55, 25, 15, 5], 101); },
+  get packedIce() { return drawReal('block:packed_ice', 64) ?? noisyTexture('packedice', ['#79a6dd', '#6d9bd4', '#87b4e4', '#cfe6fb'], [45, 30, 18, 7], 202); },
+  get blueIce() { return drawReal('block:blue_ice', 64) ?? noisyTexture('blueice', ['#3f6fd0', '#4d80dc', '#2c55a8', '#7aa8ee'], [40, 30, 20, 10], 303); },
+  get snowBlock() { return drawReal('block:snow', 64) ?? noisyTexture('snowblock', ['#f4f9fb', '#ffffff', '#e9f1f6', '#ddeaf2'], [50, 30, 15, 5], 404); },
+  get spruceLeaves() { return drawReal('block:spruce_leaves', 64) ?? noisyTexture('spruce', ['#244430', '#2e5a3c', '#1b3527', '#3a6b4a', '#eef6fb'], [38, 28, 22, 10, 2], 505); },
+  get planks() { return drawReal('block:oak_planks', 64) ?? planksTexture(); },
+  get log() { return drawReal('block:oak_log', 64) ?? logTexture(); },
+  get stoneBrick() { return drawReal('block:stone_bricks', 64) ?? stoneBrickTexture(); },
   get roofStripesA() { return stripesTexture('#9b3348', '#e8ddc8', 'roofA'); },
   get roofStripesB() { return stripesTexture('#274b73', '#d9e9f5', 'roofB'); },
   gift: (base: string, ribbon: string, key: string) => giftTexture(base, ribbon, key),
