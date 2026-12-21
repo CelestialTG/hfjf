@@ -62,14 +62,14 @@ export default function StoreSection({ notify }: { notify: (m: string) => void }
               title="The Winter Store"
               lead="Seasonal ranks and curiosities, priced in demo gold until the store panel is connected."
             />
-            <div className="pointer-events-auto flex items-center gap-3 rounded-2xl border border-white/12 bg-midnight/60 px-4 py-3 backdrop-blur-md" aria-live="polite">
+            <div className="pointer-events-auto flex items-center gap-3 rounded-sm border border-white/12 bg-[#0c1524]/95 px-4 py-3 " aria-live="polite">
               <span className="font-pixel text-[9px] text-frost/70">CART</span>
               <motion.span
                 key={cart}
                 initial={{ scale: 1.4 }}
                 animate={{ scale: 1 }}
                 transition={{ type: 'spring', stiffness: 400, damping: 18 }}
-                className="flex h-7 min-w-7 items-center justify-center rounded-full bg-gold px-1.5 font-pixel text-[10px] text-[#241203]"
+                className="flex h-7 min-w-7 items-center justify-center border-2 border-black rounded-sm bg-gold px-1.5 font-pixel text-[10px] text-[#241203]"
               >
                 {cart}
               </motion.span>
@@ -85,12 +85,12 @@ export default function StoreSection({ notify }: { notify: (m: string) => void }
                 whileHover={{ y: -6 }}
                 transition={{ type: 'spring', stiffness: 320, damping: 24 }}
                 className={cn(
-                  'glass-panel pointer-events-auto relative flex h-full flex-col rounded-3xl p-7',
+                  'glass-panel pointer-events-auto relative flex h-full flex-col rounded-md p-7',
                   r.popular && 'border-gold/45 shadow-[0_0_44px_rgba(255,207,122,0.16)]',
                 )}
               >
                 {r.popular && (
-                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-gradient-to-b from-gold to-ember px-3.5 py-1 font-pixel text-[8px] text-[#241203] shadow-lg">
+                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 border-2 border-black rounded-sm bg-gradient-to-b from-gold to-ember px-3.5 py-1 font-pixel text-[8px] text-[#241203] shadow-lg">
                     MOST LOVED
                   </span>
                 )}
@@ -112,12 +112,7 @@ export default function StoreSection({ notify }: { notify: (m: string) => void }
                 <button
                   type="button"
                   onClick={() => add(`${r.name} rank`)}
-                  className={cn(
-                    'mt-7 w-full rounded-2xl py-3.5 font-display text-sm font-bold tracking-[0.2em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ice',
-                    r.popular
-                      ? 'bg-gradient-to-b from-gold to-ember text-[#241203] hover:brightness-110'
-                      : 'border border-ice/40 bg-ice/10 text-frost hover:bg-ice/20 hover:text-snow',
-                  )}
+                  className={cn('mt-7 w-full py-3.5 font-display text-xl', r.popular ? 'mc-btn mc-btn-gold' : 'mc-btn')}
                 >
                   ADD TO CART
                 </button>
@@ -127,9 +122,9 @@ export default function StoreSection({ notify }: { notify: (m: string) => void }
         </div>
 
         <Reveal delay={0.15}>
-          <div className="pointer-events-auto mt-6 grid gap-4 rounded-3xl border border-white/[0.08] bg-midnight/55 p-5 backdrop-blur-xl sm:grid-cols-3 sm:p-6">
+          <div className="pointer-events-auto mt-6 grid gap-4 rounded-md border border-white/[0.08] bg-[#0c1524]/95 p-5  sm:grid-cols-3 sm:p-6">
             {EXTRAS.map((e) => (
-              <div key={e.name} className="flex items-center gap-4 rounded-2xl bg-white/[0.04] p-4">
+              <div key={e.name} className="flex items-center gap-4 rounded-sm bg-white/[0.04] p-4">
                 <img src={getItemDataURL(e.item)} alt="" aria-hidden="true" draggable={false} className="pixelated h-12 w-12 shrink-0 drop-shadow-[0_6px_10px_rgba(0,0,0,0.5)]" />
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-bold text-snow">{e.name}</p>
@@ -139,7 +134,7 @@ export default function StoreSection({ notify }: { notify: (m: string) => void }
                 <button
                   type="button"
                   onClick={() => add(e.name)}
-                  className="shrink-0 rounded-lg border border-ice/35 bg-ice/10 px-3 py-2 font-pixel text-[8px] text-ice transition-colors hover:bg-ice/20 focus-visible:outline-2 focus-visible:outline-ice"
+                  className="mc-btn shrink-0 px-3 py-2 font-pixel text-[8px]"
                 >
                   ADD
                 </button>

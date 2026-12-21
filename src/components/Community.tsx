@@ -31,13 +31,13 @@ export default function CommunitySection({ reduced, notify }: {
         <div className="mt-14 grid items-start gap-8 lg:grid-cols-3">
           {/* countdown card */}
           <Reveal delay={0.1}>
-            <div className="glass-panel pointer-events-auto rounded-3xl p-7 text-center">
+            <div className="glass-panel pointer-events-auto rounded-md p-7 text-center">
               <p className="font-pixel text-[9px] tracking-wider text-gold">WINTER EVENT 2026</p>
               <h3 className="mt-3 font-display text-2xl font-bold tracking-wide text-snow">New Year Drop</h3>
               <p className="mt-2 text-sm text-frost/65">Gifts rain over the great tree at midnight, January 1, {t.year}.</p>
               <div className="mt-6 grid grid-cols-4 gap-2" role="timer" aria-label={`${t.days} days, ${t.hours} hours, ${t.minutes} minutes until the New Year drop`}>
                 {units.map((u) => (
-                  <div key={u.label} className="rounded-2xl border border-white/10 bg-[#0a1a2e]/80 px-1 py-3.5">
+                  <div key={u.label} className="rounded-sm border border-white/10 bg-[#0a1a2e]/80 px-1 py-3.5">
                     <p className="font-pixel text-base text-snow sm:text-lg">
                       {String(u.v).padStart(2, '0')}
                     </p>
@@ -63,9 +63,9 @@ export default function CommunitySection({ reduced, notify }: {
 
           {/* discord card */}
           <Reveal delay={0.26}>
-            <div className="glass-panel pointer-events-auto rounded-3xl p-7">
+            <div className="glass-panel pointer-events-auto rounded-md p-7">
               <div className="flex items-center gap-4">
-                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#5865F2]/25 text-[#aab4ff]">
+                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-sm bg-[#16233a] border-2 border-black text-[#aab4ff]">
                   <svg viewBox="0 0 24 24" className="h-7 w-7" fill="currentColor" aria-hidden="true">
                     <path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.2.4a18 18 0 0 1 1.9.9 15.6 15.6 0 0 0-14.2 0c.6-.3 1.2-.6 1.9-.9L4.6 3a19.7 19.7 0 0 0-4.9 1.5C-.5 9.4-.1 14.3.2 17.6c2 1.5 4 2.4 5.9 3l.5-.7c-1-.4-2-.8-2.9-1.4l.7-.5a14 14 0 0 0 13.2 0l.7.5c-.9.6-1.9 1-2.9 1.4l.5.7c1.9-.6 3.9-1.5 5.9-3 .4-3.9-.7-8.8-1.5-13.2ZM8.7 15.3c-1.2 0-2.1-1-2.1-2.3s.9-2.3 2.1-2.3 2.1 1 2.1 2.3c0 1.2-.9 2.3-2.1 2.3Zm6.6 0c-1.2 0-2.1-1-2.1-2.3s.9-2.3 2.1-2.3 2.1 1 2.1 2.3c0 1.2-.9 2.3-2.1 2.3Z" transform="translate(0.6 1.6) scale(0.95)" />
                   </svg>
@@ -94,10 +94,7 @@ export default function CommunitySection({ reduced, notify }: {
               <button
                 type="button"
                 onClick={() => notify('Discord invite is a demo placeholder: discord.gg/winteruniverse')}
-                className={cn(
-                  'mt-7 w-full rounded-2xl bg-[#5865F2] py-3.5 font-display text-sm font-bold tracking-[0.2em] text-white',
-                  'shadow-[0_12px_30px_rgba(88,101,242,0.4)] transition-all hover:bg-[#4752d8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ea0ff]',
-                )}
+                className="mc-btn mc-btn-blurple mt-7 w-full py-3.5 font-display text-lg"
               >
                 JOIN THE DISCORD
               </button>

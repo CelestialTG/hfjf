@@ -13,9 +13,19 @@
   --color-burgundy: #9b3348;
   --color-silver: #c3d0de;
 
-  --font-display: "Cinzel", "Times New Roman", serif;
+  /* Typography: pixel display (Minecraft), pixel micro-labels, readable body.
+     One fancy serif everywhere was the main "AI template" tell — gone. */
+  --font-display: "Pixelify Sans", "Press Start 2P", sans-serif;
   --font-sans: "Manrope", ui-sans-system, system-ui, sans-serif;
   --font-pixel: "Press Start 2P", monospace;
+
+  /* Minecraft has no rounded corners. Squarify the whole radius scale. */
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+  --radius-xl: 4px;
+  --radius-2xl: 5px;
+  --radius-3xl: 6px;
 }
 
 html {
@@ -39,29 +49,121 @@ body {
 ::-webkit-scrollbar-track { background: #050c18; }
 ::-webkit-scrollbar-thumb {
   background: linear-gradient(180deg, #274b73, #16283f);
-  border-radius: 8px;
+  border-radius: 0;
   border: 2px solid #050c18;
 }
 ::-webkit-scrollbar-thumb:hover { background: #35648f; }
 
-/* ------- frosted glass panel (ice theme: justified material) ------- */
+/* ------------------------------------------------------------------ */
+/* Minecraft GUI panels — opaque, black outline, bevel light/shade.    */
+/* (Class names kept: .glass-panel / .glass-soft now mean MC panels.)  */
+/* ------------------------------------------------------------------ */
 .glass-panel {
-  background: linear-gradient(160deg, rgba(16, 32, 54, 0.78), rgba(8, 18, 34, 0.72));
-  backdrop-filter: blur(18px) saturate(150%);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
-  border: 1px solid rgba(168, 220, 255, 0.14);
+  background: linear-gradient(180deg, rgba(26, 41, 63, 0.98), rgba(15, 25, 42, 0.98));
+  border: 2px solid #04070d;
   box-shadow:
-    0 24px 60px rgba(2, 6, 14, 0.55),
-    inset 0 1px 0 rgba(216, 240, 255, 0.14),
-    inset 0 -1px 0 rgba(4, 10, 20, 0.5);
+    inset 2px 2px 0 rgba(255, 255, 255, 0.10),
+    inset -2px -2px 0 rgba(0, 0, 0, 0.55),
+    0 20px 44px rgba(1, 4, 10, 0.6);
 }
 
 .glass-soft {
-  background: linear-gradient(160deg, rgba(20, 40, 66, 0.55), rgba(10, 22, 40, 0.45));
-  backdrop-filter: blur(14px) saturate(140%);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
-  border: 1px solid rgba(168, 220, 255, 0.12);
-  box-shadow: inset 0 1px 0 rgba(216, 240, 255, 0.1);
+  background: linear-gradient(180deg, rgba(22, 36, 56, 0.96), rgba(13, 22, 38, 0.96));
+  border: 2px solid #04070d;
+  box-shadow:
+    inset 2px 2px 0 rgba(255, 255, 255, 0.08),
+    inset -2px -2px 0 rgba(0, 0, 0, 0.5);
+}
+
+/* ------------------------------------------------------------------ */
+/* Minecraft buttons — stone bevel, blue hover, hard press.            */
+/* ------------------------------------------------------------------ */
+.mc-btn {
+  --btn-a: #8b8b8b;
+  --btn-b: #6d6d6d;
+  --btn-c: #5c5c5c;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 2px solid #000000;
+  border-radius: 0;
+  background: linear-gradient(var(--btn-a), var(--btn-b) 45%, var(--btn-c));
+  box-shadow:
+    inset 2px 2px 0 rgba(255, 255, 255, 0.35),
+    inset -2px -2px 0 rgba(0, 0, 0, 0.45);
+  color: #ffffff;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  user-select: none;
+  transition: filter 0.12s ease;
+}
+.mc-btn:hover {
+  --btn-a: #8198c4;
+  --btn-b: #6a82ab;
+  --btn-c: #596f94;
+  filter: brightness(1.08);
+}
+.mc-btn:active {
+  box-shadow:
+    inset -2px -2px 0 rgba(255, 255, 255, 0.22),
+    inset 2px 2px 0 rgba(0, 0, 0, 0.5);
+  transform: translateY(1px);
+}
+.mc-btn:focus-visible {
+  outline: 2px solid #a8dcff;
+  outline-offset: 2px;
+}
+.mc-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.mc-btn-green {
+  --btn-a: #83c253;
+  --btn-b: #5da33a;
+  --btn-c: #4c8a2f;
+}
+.mc-btn-green:hover {
+  --btn-a: #95d165;
+  --btn-b: #6eb647;
+  --btn-c: #589636;
+}
+.mc-btn-gold {
+  --btn-a: #f5c86a;
+  --btn-b: #e0a91f;
+  --btn-c: #c78f16;
+  color: #2a1c05;
+  text-shadow: 1px 1px 0 rgba(255, 240, 200, 0.65);
+}
+.mc-btn-gold:hover {
+  --btn-a: #ffd582;
+  --btn-b: #f0b93a;
+  --btn-c: #d69f22;
+}
+.mc-btn-blurple {
+  --btn-a: #6a77f0;
+  --btn-b: #5865f2;
+  --btn-c: #4653cf;
+}
+.mc-btn-blurple:hover {
+  --btn-a: #7a86ff;
+  --btn-b: #6773ff;
+  --btn-c: #5461dd;
+}
+
+/* Minecraft text-field look (server IP bar) */
+.mc-field {
+  background: #0d0d0f;
+  border: 2px solid #000000;
+  box-shadow:
+    inset 2px 2px 0 #000000,
+    inset -2px -2px 0 #454545,
+    0 14px 34px rgba(1, 4, 10, 0.5);
+}
+
+/* In-game style hard drop shadow for display type */
+.mc-title {
+  text-shadow: 0.07em 0.07em 0 rgba(4, 8, 14, 0.62);
 }
 
 /* ------- text readability over the 3D scene ------- */
@@ -79,29 +181,30 @@ body {
   text-shadow: 0 2px 18px rgba(6, 14, 28, 0.85), 0 0 42px rgba(120, 190, 255, 0.25);
 }
 
-/* ------- Minecraft inventory slot ------- */
+/* ------------------------------------------------------------------ */
+/* Authentic Minecraft inventory GUI — light gray, beveled slots.      */
+/* ------------------------------------------------------------------ */
 .mc-slot {
-  background: linear-gradient(145deg, #2a3340, #1b232f);
-  border-radius: 6px;
+  background: #8b8b8b;
+  border-radius: 0;
   box-shadow:
-    inset 2px 2px 0 rgba(6, 10, 16, 0.85),
-    inset -2px -2px 0 rgba(190, 215, 240, 0.14),
-    0 1px 0 rgba(190, 215, 240, 0.06);
+    inset 2px 2px 0 #373737,
+    inset -2px -2px 0 #ffffff;
 }
 .mc-slot-selected {
   box-shadow:
-    inset 2px 2px 0 rgba(6, 10, 16, 0.85),
-    inset -2px -2px 0 rgba(190, 215, 240, 0.14),
-    0 0 0 2px #a8dcff,
-    0 0 18px rgba(168, 220, 255, 0.45);
+    inset 2px 2px 0 #373737,
+    inset -2px -2px 0 #ffffff,
+    0 0 0 2px #ffffff;
 }
 .mc-panel {
-  background: linear-gradient(160deg, #39434f, #232c36 55%, #1a222c);
-  border: 1px solid rgba(190, 215, 240, 0.22);
+  background: #c6c6c6;
+  border: 3px solid #141414;
+  border-radius: 0;
   box-shadow:
-    inset 0 2px 0 rgba(255, 255, 255, 0.14),
-    inset 0 -3px 0 rgba(0, 0, 0, 0.45),
-    0 30px 70px rgba(2, 6, 14, 0.6);
+    inset 2px 2px 0 #ffffff,
+    inset -2px -2px 0 #555555,
+    0 24px 50px rgba(1, 4, 10, 0.55);
 }
 
 .pixelated { image-rendering: pixelated; }
@@ -112,19 +215,6 @@ body {
   border: 1px solid #4b2a85;
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.8), 0 10px 30px rgba(0, 0, 0, 0.55);
 }
-
-/* ------- shimmer sweep for primary buttons ------- */
-.btn-shine { position: relative; overflow: hidden; }
-.btn-shine::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.45) 50%, transparent 65%);
-  transform: translateX(-120%);
-  transition: transform 0.7s ease;
-  pointer-events: none;
-}
-.btn-shine:hover::after { transform: translateX(120%); }
 
 /* ------- falling CSS snow (fallback scene) ------- */
 @keyframes css-snow-fall {
@@ -161,7 +251,7 @@ input[type="range"].vol {
   -webkit-appearance: none;
   appearance: none;
   height: 4px;
-  border-radius: 9999px;
+  border-radius: 0;
   background: linear-gradient(90deg, #a8dcff, #274b73);
   outline: none;
 }
@@ -169,16 +259,16 @@ input[type="range"].vol::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
   width: 14px; height: 14px;
-  border-radius: 9999px;
+  border-radius: 0;
   background: #f5faff;
-  border: 2px solid #a8dcff;
+  border: 2px solid #000000;
   cursor: pointer;
 }
 input[type="range"].vol::-moz-range-thumb {
   width: 12px; height: 12px;
-  border-radius: 9999px;
+  border-radius: 0;
   background: #f5faff;
-  border: 2px solid #a8dcff;
+  border: 2px solid #000000;
   cursor: pointer;
 }
 
@@ -186,7 +276,6 @@ input[type="range"].vol::-moz-range-thumb {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .css-flake, .dot-pulse, .hint-drop { animation: none !important; }
-  .btn-shine::after { display: none; }
   *, *::before, *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;

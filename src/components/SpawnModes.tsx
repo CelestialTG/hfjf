@@ -18,7 +18,7 @@ export function SpawnSection({ notify }: { notify: (m: string) => void }) {
       <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6">
         <div className="flex justify-end">
           <Reveal className="pointer-events-auto w-full max-w-[520px]">
-            <div className="glass-panel rounded-3xl p-7 sm:p-8">
+            <div className="glass-panel rounded-md p-7 sm:p-8">
               <p className="font-pixel text-[10px] tracking-wider text-ice/80">SCENE 02 — CHRISTMAS SPAWN</p>
               <h2 className="mt-4 font-display text-3xl font-bold tracking-wide text-snow sm:text-4xl">
                 The Village Square
@@ -46,7 +46,7 @@ export function SpawnSection({ notify }: { notify: (m: string) => void }) {
               <button
                 type="button"
                 onClick={() => notify('The gifts at the tree roots are interactive — hover and click one in the scene.')}
-                className="mt-7 rounded-xl border border-gold/50 bg-gold/10 px-5 py-3 font-display text-xs font-bold tracking-[0.18em] text-gold transition-colors hover:bg-gold/20 focus-visible:outline-2 focus-visible:outline-gold"
+                className="mc-btn mc-btn-gold mt-7 px-5 py-3 font-display text-base"
               >
                 HINT: GIFTS ARE CLICKABLE
               </button>
@@ -130,12 +130,15 @@ export function ModesSection() {
                 whileHover={{ y: -6 }}
                 transition={{ type: 'spring', stiffness: 320, damping: 24 }}
                 className={cn(
-                  'glass-panel pointer-events-auto group flex h-full flex-col overflow-hidden rounded-3xl border-white/10 transition-colors',
+                  'glass-panel pointer-events-auto group flex h-full flex-col overflow-hidden rounded-md border-white/10 transition-colors',
                   m.glow,
                 )}
               >
-                <div className={cn('relative h-36 bg-gradient-to-br', m.accent)}>
-                  <div className="absolute inset-0 bg-[radial-gradient(60%_90%_at_30%_10%,rgba(168,220,255,0.22),transparent_70%)]" aria-hidden="true" />
+                <div
+                  className="relative h-36 overflow-hidden border-b-2 border-black"
+                  style={{ backgroundImage: 'url(/textures/blocks/snow.png)', backgroundSize: '72px', imageRendering: 'pixelated' }}
+                >
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0b1728]/85 via-[#0b1728]/10 to-transparent" aria-hidden="true" />
                   <img
                     src={getItemDataURL(m.item)}
                     alt=""
@@ -143,12 +146,12 @@ export function ModesSection() {
                     draggable={false}
                     className="pixelated absolute -right-2 bottom-3 h-24 w-24 rotate-6 drop-shadow-[0_10px_18px_rgba(0,0,0,0.5)] transition-transform duration-500 group-hover:rotate-2 group-hover:scale-110"
                   />
-                  <span className="absolute left-4 top-4 rounded-full border border-white/15 bg-midnight/50 px-2.5 py-1 font-pixel text-[8px] text-frost/90 backdrop-blur-sm">
+                  <span className="absolute left-4 top-4 border-2 border-black rounded-sm border border-white/15 bg-midnight/50 px-2.5 py-1 font-pixel text-[8px] text-frost/90 ">
                     {m.territory.toUpperCase()}
                   </span>
                   {m.live && (
-                    <span className="absolute right-4 top-4 flex items-center gap-1.5 rounded-full bg-burgundy/80 px-2.5 py-1 font-pixel text-[8px] text-white backdrop-blur-sm">
-                      <span className="dot-pulse h-1.5 w-1.5 rounded-full bg-white" aria-hidden="true" />
+                    <span className="absolute right-4 top-4 flex items-center gap-1.5 border-2 border-black rounded-sm bg-burgundy/80 px-2.5 py-1 font-pixel text-[8px] text-white ">
+                      <span className="dot-pulse h-1.5 w-1.5 border-2 border-black rounded-sm bg-white" aria-hidden="true" />
                       LIVE EVENT
                     </span>
                   )}

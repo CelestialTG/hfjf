@@ -106,9 +106,14 @@ export function SectionHeading({ eyebrow, title, lead, align = 'left' }: {
   return (
     <div className={cn('max-w-2xl', align === 'center' && 'mx-auto text-center')}>
       <p className="font-pixel text-[10px] tracking-wider text-ice/80">{eyebrow}</p>
-      <h2 className="mt-4 font-display text-4xl font-bold tracking-wide text-snow sm:text-5xl">
+      <h2 className="mc-title mt-4 font-display text-4xl font-bold leading-[1.05] text-snow sm:text-5xl">
         {title}
       </h2>
+      <div
+        className={cn('mt-4 h-[7px] w-24 border-2 border-black', align === 'center' && 'mx-auto')}
+        style={{ background: 'linear-gradient(180deg,#63a844 0 45%,#7a5a38 45%)' }}
+        aria-hidden="true"
+      />
       {lead && <p className="mt-4 text-base leading-relaxed text-frost/75">{lead}</p>}
     </div>
   );

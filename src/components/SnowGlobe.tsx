@@ -251,7 +251,7 @@ export default function SnowGlobe({ reduced, notify }: { reduced: boolean; notif
       <button
         type="button"
         onClick={() => { shake(1.25); }}
-        className="mx-auto mt-5 block rounded-xl border border-ice/40 bg-ice/10 px-6 py-3 font-display text-xs font-bold tracking-[0.22em] text-frost transition-colors hover:bg-ice/20 hover:text-snow focus-visible:outline-2 focus-visible:outline-ice"
+        className="mc-btn mx-auto mt-5 px-6 py-3 font-display text-base"
       >
         SHAKE THE GLOBE
       </button>

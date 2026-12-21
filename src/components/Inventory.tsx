@@ -65,7 +65,7 @@ function Slot({ slot, selected, onSelect, index }: {
         aria-label={`${def.name}${slot.count ? `, ${slot.count} in stack` : ''}`}
         aria-pressed={selected}
         className={cn(
-          'mc-slot relative flex aspect-square w-full items-center justify-center p-[18%] transition-transform duration-150 hover:scale-[1.06] focus-visible:outline-2 focus-visible:outline-ice',
+          'mc-slot relative flex aspect-square w-full items-center justify-center p-[9%] transition-transform duration-150 hover:scale-[1.06] focus-visible:outline-2 focus-visible:outline-white',
           selected && 'mc-slot-selected',
         )}
       >
@@ -79,7 +79,7 @@ function Slot({ slot, selected, onSelect, index }: {
         {slot.enchanted && (
           <motion.span
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 rounded-[6px] bg-gradient-to-br from-purple-300/0 via-purple-300/25 to-cyan-300/0"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-br from-purple-300/0 via-purple-300/25 to-cyan-300/0"
             animate={{ opacity: [0.25, 0.75, 0.25] }}
             transition={{ duration: 2.4 + (index % 3) * 0.4, repeat: Infinity, ease: 'easeInOut' }}
           />
@@ -90,11 +90,11 @@ function Slot({ slot, selected, onSelect, index }: {
           </span>
         )}
       </button>
-      {/* Minecraft tooltip (opens downward for the first row so it never covers the panel header) */}
+      {/* Minecraft tooltip (opens downward for the first row, so it never covers the panel header) */}
       <div
         role="tooltip"
         className={cn(
-          'mc-tooltip pointer-events-none absolute left-1/2 z-30 hidden w-56 -translate-x-1/2 rounded-lg p-3 group-hover:block group-focus-within:block',
+          'mc-tooltip pointer-events-none absolute left-1/2 z-30 hidden w-56 -translate-x-1/2 rounded-sm p-3 group-hover:block group-focus-within:block',
           index < 9 ? 'top-full mt-2' : 'bottom-full mb-2',
         )}
       >
@@ -126,8 +126,6 @@ export default function InventorySection({ selected, onSelect, reduced }: {
     showcaseWrap.current?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
   };
 
-  const uniqueItems = ITEMS;
-
   return (
     <section id="inventory" className="pointer-events-none relative flex min-h-[100svh] items-center py-32">
       <div className="bottom-scrim absolute inset-x-0 bottom-0 h-[40%]" aria-hidden="true" />
@@ -136,17 +134,17 @@ export default function InventorySection({ selected, onSelect, reduced }: {
           <SectionHeading
             eyebrow="SCENE 04 — WINTER INVENTORY"
             title="The Winter Inventory"
-            lead="Original winter items, rendered from real Minecraft-style pixel sprites. Hover a slot — click one to inspect it in 3D."
+            lead="Original winter items with real Minecraft textures. Hover a slot — click one to inspect it in 3D."
           />
         </Reveal>
 
         <div className="mt-12 grid items-start gap-8 lg:grid-cols-[1.05fr_0.95fr]">
-          {/* inventory panel */}
+          {/* authentic light-gray Minecraft inventory GUI */}
           <Reveal delay={0.1}>
-            <div className="mc-panel pointer-events-auto rounded-3xl p-5 sm:p-7">
+            <div className="mc-panel pointer-events-auto p-5 sm:p-7">
               <div className="mb-4 flex items-center justify-between">
-                <p className="font-display text-sm font-bold tracking-[0.22em] text-[#e8eef4]">WINTER INVENTORY</p>
-                <span className="rounded-md bg-black/30 px-2 py-1 font-pixel text-[8px] text-[#a8dcff]" aria-hidden="true">
+                <p className="font-display text-lg font-bold text-[#383838]">WINTER INVENTORY</p>
+                <span className="bg-[#3f3f3f] px-2 py-1 font-pixel text-[8px] text-white" aria-hidden="true">
                   EVENT 2026
                 </span>
               </div>
@@ -160,7 +158,7 @@ export default function InventorySection({ selected, onSelect, reduced }: {
                   <Slot key={`h${i}`} slot={slot} index={i + 20} selected={slot.itemId === selected} onSelect={onSelect} />
                 ))}
               </div>
-              <p className="mt-5 text-center text-xs text-[#9fb2c4]">
+              <p className="mt-5 text-center font-display text-base text-[#5a5a5a]">
                 Hover for lore · Click a slot to load it into the showcase
               </p>
             </div>
@@ -169,7 +167,7 @@ export default function InventorySection({ selected, onSelect, reduced }: {
           {/* detail + showcase */}
           <div className="space-y-6">
             <Reveal delay={0.18}>
-              <div className="glass-panel pointer-events-auto flex items-start gap-5 rounded-3xl p-6">
+              <div className="glass-panel pointer-events-auto flex items-start gap-5 p-6">
                 <img
                   src={getItemDataURL(def.id)}
                   alt={def.name}
@@ -178,9 +176,9 @@ export default function InventorySection({ selected, onSelect, reduced }: {
                 />
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="font-display text-2xl font-bold tracking-wide text-snow">{def.name}</h3>
+                    <h3 className="mc-title font-display text-2xl font-bold text-snow">{def.name}</h3>
                     <span className={cn(
-                      'rounded-md px-2 py-0.5 font-pixel text-[8px]',
+                      'rounded-sm px-2 py-0.5 font-pixel text-[8px]',
                       def.kind === 'block' ? 'bg-ice/15 text-ice' : 'bg-gold/15 text-gold',
                     )}>
                       {def.kind === 'block' ? 'BLOCK' : 'ITEM'}
@@ -195,9 +193,9 @@ export default function InventorySection({ selected, onSelect, reduced }: {
             </Reveal>
 
             <Reveal delay={0.26}>
-              <div ref={showRef} className="glass-panel pointer-events-auto relative overflow-hidden rounded-3xl">
-                <div className="flex items-center justify-between gap-3 border-b border-white/[0.07] px-5 py-3">
-                  <p className="flex items-center gap-2 font-display text-sm font-bold tracking-[0.18em] text-frost">
+              <div ref={showRef} className="glass-panel pointer-events-auto relative overflow-hidden">
+                <div className="flex items-center justify-between gap-3 border-b-2 border-black px-5 py-3">
+                  <p className="flex items-center gap-2 font-display text-base font-bold text-frost">
                     <IconSnowflake className="h-4 w-4 text-ice" />
                     3D SHOWCASE
                   </p>
@@ -207,19 +205,14 @@ export default function InventorySection({ selected, onSelect, reduced }: {
                       onClick={() => setAutoRotate((v) => !v)}
                       aria-pressed={autoRotate}
                       disabled={reduced}
-                      className={cn(
-                        'rounded-lg border px-3 py-1.5 font-pixel text-[8px] transition-colors disabled:opacity-40',
-                        autoRotate
-                          ? 'border-gold/60 bg-gold/15 text-gold'
-                          : 'border-white/15 bg-white/5 text-frost/80 hover:bg-white/10',
-                      )}
+                      className={cn('mc-btn px-3 py-1.5 font-pixel text-[8px]', autoRotate && 'mc-btn-gold')}
                     >
                       AUTO-ROTATE
                     </button>
                     <button
                       type="button"
                       onClick={() => setResetKey((k) => k + 1)}
-                      className="rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 font-pixel text-[8px] text-frost/80 transition-colors hover:bg-white/10"
+                      className="mc-btn px-3 py-1.5 font-pixel text-[8px]"
                     >
                       RESET VIEW
                     </button>
@@ -234,7 +227,7 @@ export default function InventorySection({ selected, onSelect, reduced }: {
                   ) : (
                     <div className="flex h-full items-center justify-center font-pixel text-[10px] text-ice/70">SCROLL TO LOAD SHOWCASE</div>
                   )}
-                  <div className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-midnight/70 px-3.5 py-1.5 text-[11px] text-frost/80 backdrop-blur-sm">
+                  <div className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-sm border border-black bg-black/70 px-3.5 py-1.5 text-[11px] text-frost/85">
                     Drag to rotate · Scroll or pinch to zoom
                   </div>
                 </div>
@@ -244,16 +237,14 @@ export default function InventorySection({ selected, onSelect, reduced }: {
             <Reveal delay={0.3}>
               <div className="flex flex-wrap items-center gap-2">
                 <span className="text-xs text-frost/60">Quick pick:</span>
-                {uniqueItems.slice(0, 5).map((it) => (
+                {ITEMS.slice(0, 5).map((it) => (
                   <button
                     key={it.id}
                     type="button"
                     onClick={() => { onSelect(it.id); scrollToShowcase(); }}
                     className={cn(
-                      'pointer-events-auto flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors',
-                      it.id === selected
-                        ? 'border-ice/60 bg-ice/15 text-snow'
-                        : 'border-white/12 bg-white/[0.04] text-frost/80 hover:bg-white/10 hover:text-snow',
+                      'mc-btn pointer-events-auto px-3 py-1.5 font-display text-sm',
+                      it.id === selected && 'mc-btn-gold',
                     )}
                   >
                     <img src={getItemDataURL(it.id)} alt="" aria-hidden="true" draggable={false} className="pixelated h-4 w-4" />

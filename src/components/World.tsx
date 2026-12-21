@@ -77,7 +77,7 @@ export default function WorldSection({ online }: { online: number }) {
               onClick={() => setLoc(l.id)}
               aria-pressed={loc === l.id}
               className={cn(
-                'pointer-events-auto rounded-full border px-4 py-2 text-sm font-semibold backdrop-blur-md transition-colors focus-visible:outline-2 focus-visible:outline-ice',
+                'pointer-events-auto rounded-md border-2 border-black px-4 py-2 font-display text-base transition-colors focus-visible:outline-2 focus-visible:outline-ice',
                 loc === l.id
                   ? 'border-ice/70 bg-ice/20 text-snow'
                   : 'border-white/15 bg-midnight/50 text-frost/80 hover:bg-midnight/70 hover:text-snow',
@@ -89,7 +89,7 @@ export default function WorldSection({ online }: { online: number }) {
         </div>
 
         <Reveal delay={0.12}>
-          <div className="glass-panel pointer-events-auto mt-6 max-w-2xl rounded-3xl p-7">
+          <div className="glass-panel pointer-events-auto mt-6 max-w-2xl rounded-md p-7">
             <AnimatePresence mode="wait">
               <motion.div
                 key={active.id}

@@ -42,14 +42,14 @@ function SoundToggle() {
   };
 
   return (
-    <div className="flex items-center gap-2 rounded-full border border-white/10 bg-white/5 py-1 pl-1 pr-2 backdrop-blur-md">
+    <div className="flex items-center gap-2 rounded-md border-2 border-black bg-[#16233a] py-1 pl-1 pr-2 shadow-[inset_2px_2px_0_rgba(255,255,255,0.12),inset_-2px_-2px_0_rgba(0,0,0,0.5)]">
       <button
         type="button"
         onClick={toggle}
         aria-pressed={on}
         aria-label={on ? 'Turn ambient sound off' : 'Turn ambient sound on'}
         className={cn(
-          'flex h-8 w-8 items-center justify-center rounded-full transition-colors',
+          'flex h-8 w-8 items-center justify-center rounded-sm transition-colors',
           on ? 'bg-ice/25 text-ice' : 'bg-white/5 text-frost/70 hover:bg-white/10 hover:text-snow',
         )}
       >
@@ -86,20 +86,20 @@ export default function Nav({ online }: { online: number }) {
   return (
     <header
       className={cn(
-        'fixed inset-x-0 top-0 z-50 transition-all duration-500',
+        'fixed inset-x-0 top-0 z-50 transition-colors duration-300',
         scrolled
-          ? 'border-b border-white/[0.07] bg-[#071222]/80 shadow-[0_12px_40px_rgba(2,6,14,0.45)] backdrop-blur-xl'
-          : 'border-b border-transparent bg-transparent',
+          ? 'border-b-2 border-black bg-[#0c1524]/95 shadow-[0_10px_30px_rgba(0,0,0,0.5)]'
+          : 'border-b-2 border-transparent bg-transparent',
       )}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
         <a href="#top" className="flex items-center gap-3" aria-label="Winter Universe — home">
           <LogoMark className="h-9 w-9 shrink-0 drop-shadow-[0_2px_10px_rgba(90,180,255,0.35)]" />
           <span className="leading-none">
-            <span className="block font-display text-[15px] font-bold tracking-[0.18em] text-snow sm:text-base">
+            <span className="mc-title block font-display text-xl font-bold text-snow">
               WINTER UNIVERSE
             </span>
-            <span className="mt-1 block font-pixel text-[7px] tracking-wider text-ice/70">
+            <span className="mt-1.5 block font-pixel text-[7px] tracking-wider text-ice/70">
               MINECRAFT NETWORK
             </span>
           </span>
@@ -110,7 +110,7 @@ export default function Nav({ online }: { online: number }) {
             <a
               key={l.href}
               href={l.href}
-              className="rounded-full px-3.5 py-2 text-[13px] font-semibold text-frost/80 transition-colors hover:bg-white/[0.07] hover:text-snow focus-visible:outline-2 focus-visible:outline-ice"
+              className="rounded-sm px-3.5 py-2 font-display text-base text-frost/85 transition-colors hover:bg-white/[0.08] hover:text-snow focus-visible:outline-2 focus-visible:outline-ice"
             >
               {l.label}
             </a>
@@ -118,7 +118,7 @@ export default function Nav({ online }: { online: number }) {
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-3">
-          <span className="hidden items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 backdrop-blur-md md:flex">
+          <span className="hidden items-center gap-2 rounded-md border-2 border-black bg-[#16233a] px-3 py-1.5 shadow-[inset_2px_2px_0_rgba(255,255,255,0.12),inset_-2px_-2px_0_rgba(0,0,0,0.5)] md:flex">
             <span className="dot-pulse h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true" />
             <span className="text-xs font-bold text-snow">{online.toLocaleString()}</span>
             <span className="text-[11px] text-frost/60">online</span>
@@ -130,7 +130,7 @@ export default function Nav({ online }: { online: number }) {
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-label={open ? 'Close menu' : 'Open menu'}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-snow backdrop-blur-md lg:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-md border-2 border-black bg-[#16233a] text-snow lg:hidden"
           >
             <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" aria-hidden="true">
               {open
@@ -148,7 +148,7 @@ export default function Nav({ online }: { online: number }) {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="overflow-hidden border-t border-white/[0.06] bg-[#071222]/95 backdrop-blur-xl lg:hidden"
+            className="overflow-hidden border-t-2 border-black bg-[#0c1524]/95 lg:hidden"
             aria-label="Sections (mobile)"
           >
             <div className="space-y-1 px-4 py-4">
@@ -157,7 +157,7 @@ export default function Nav({ online }: { online: number }) {
                   key={l.href}
                   href={l.href}
                   onClick={() => setOpen(false)}
-                  className="block rounded-xl px-4 py-3 font-display text-base tracking-wide text-frost transition-colors hover:bg-white/[0.06] hover:text-snow"
+                  className="block rounded-sm px-4 py-3 font-display text-lg text-frost transition-colors hover:bg-white/[0.06] hover:text-snow"
                 >
                   {l.label}
                 </a>
