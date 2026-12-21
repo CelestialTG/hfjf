@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+@theme {
+  --color-midnight: #0a1426;
+  --color-abyss: #050c18;
+  --color-deepnight: #0d1b31;
+  --color-ice: #a8dcff;
+  --color-frost: #d9efff;
+  --color-snow: #f5faff;
+  --color-pine: #2e6b4f;
+  --color-ember: #ffb45e;
+  --color-gold: #ffcf7a;
+  --color-burgundy: #9b3348;
+  --color-silver: #c3d0de;
+
+  --font-display: "Cinzel", "Times New Roman", serif;
+  --font-sans: "Manrope", ui-sans-system, system-ui, sans-serif;
+  --font-pixel: "Press Start 2P", monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #050c18;
+  color: #f5faff;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(168, 220, 255, 0.35);
+  color: #ffffff;
+}
+
+/* Slim icy scrollbar */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #050c18; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #274b73, #16283f);
+  border-radius: 8px;
+  border: 2px solid #050c18;
+}
+::-webkit-scrollbar-thumb:hover { background: #35648f; }
+
+/* ------- frosted glass panel (ice theme: justified material) ------- */
+.glass-panel {
+  background: linear-gradient(160deg, rgba(16, 32, 54, 0.78), rgba(8, 18, 34, 0.72));
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(168, 220, 255, 0.14);
+  box-shadow:
+    0 24px 60px rgba(2, 6, 14, 0.55),
+    inset 0 1px 0 rgba(216, 240, 255, 0.14),
+    inset 0 -1px 0 rgba(4, 10, 20, 0.5);
+}
+
+.glass-soft {
+  background: linear-gradient(160deg, rgba(20, 40, 66, 0.55), rgba(10, 22, 40, 0.45));
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid rgba(168, 220, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(216, 240, 255, 0.1);
+}
+
+/* ------- text readability over the 3D scene ------- */
+.hero-scrim {
+  background:
+    linear-gradient(90deg, rgba(5, 12, 24, 0.82) 0%, rgba(5, 12, 24, 0.55) 42%, rgba(5, 12, 24, 0.08) 72%, transparent 88%),
+    linear-gradient(0deg, rgba(5, 12, 24, 0.55) 0%, transparent 26%),
+    linear-gradient(180deg, rgba(5, 12, 24, 0.45) 0%, transparent 18%);
+}
+.bottom-scrim {
+  background: linear-gradient(0deg, rgba(5, 12, 24, 0.72) 0%, rgba(5, 12, 24, 0.25) 45%, transparent 100%);
+}
+
+.text-glow-soft {
+  text-shadow: 0 2px 18px rgba(6, 14, 28, 0.85), 0 0 42px rgba(120, 190, 255, 0.25);
+}
+
+/* ------- Minecraft inventory slot ------- */
+.mc-slot {
+  background: linear-gradient(145deg, #2a3340, #1b232f);
+  border-radius: 6px;
+  box-shadow:
+    inset 2px 2px 0 rgba(6, 10, 16, 0.85),
+    inset -2px -2px 0 rgba(190, 215, 240, 0.14),
+    0 1px 0 rgba(190, 215, 240, 0.06);
+}
+.mc-slot-selected {
+  box-shadow:
+    inset 2px 2px 0 rgba(6, 10, 16, 0.85),
+    inset -2px -2px 0 rgba(190, 215, 240, 0.14),
+    0 0 0 2px #a8dcff,
+    0 0 18px rgba(168, 220, 255, 0.45);
+}
+.mc-panel {
+  background: linear-gradient(160deg, #39434f, #232c36 55%, #1a222c);
+  border: 1px solid rgba(190, 215, 240, 0.22);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.45),
+    0 30px 70px rgba(2, 6, 14, 0.6);
+}
+
+.pixelated { image-rendering: pixelated; }
+
+/* ------- Minecraft-style tooltip ------- */
+.mc-tooltip {
+  background: rgba(16, 0, 32, 0.92);
+  border: 1px solid #4b2a85;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.8), 0 10px 30px rgba(0, 0, 0, 0.55);
+}
+
+/* ------- shimmer sweep for primary buttons ------- */
+.btn-shine { position: relative; overflow: hidden; }
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.45) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform 0.7s ease;
+  pointer-events: none;
+}
+.btn-shine:hover::after { transform: translateX(120%); }
+
+/* ------- falling CSS snow (fallback scene) ------- */
+@keyframes css-snow-fall {
+  0% { transform: translate3d(0, -4vh, 0); opacity: 0; }
+  10% { opacity: var(--flake-opacity, 0.8); }
+  100% { transform: translate3d(var(--flake-drift, 4vw), 108vh, 0); opacity: 0.15; }
+}
+.css-flake {
+  position: absolute;
+  top: 0;
+  border-radius: 9999px;
+  background: #ffffff;
+  animation: css-snow-fall linear infinite;
+  will-change: transform;
+}
+
+/* ------- soft pulse for online dot ------- */
+@keyframes soft-pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(96, 220, 150, 0.45); }
+  50% { opacity: 0.75; box-shadow: 0 0 0 5px rgba(96, 220, 150, 0); }
+}
+.dot-pulse { animation: soft-pulse 2.6s ease-in-out infinite; }
+
+/* ------- scroll hint mouse ------- */
+@keyframes hint-drop {
+  0% { transform: translateY(0); opacity: 1; }
+  70% { transform: translateY(10px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+.hint-drop { animation: hint-drop 2.2s ease-in-out infinite; }
+
+/* ------- range slider (volume) ------- */
+input[type="range"].vol {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #a8dcff, #274b73);
+  outline: none;
+}
+input[type="range"].vol::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px; height: 14px;
+  border-radius: 9999px;
+  background: #f5faff;
+  border: 2px solid #a8dcff;
+  cursor: pointer;
+}
+input[type="range"].vol::-moz-range-thumb {
+  width: 12px; height: 12px;
+  border-radius: 9999px;
+  background: #f5faff;
+  border: 2px solid #a8dcff;
+  cursor: pointer;
+}
+
+/* ------- reduced motion: global CSS safety (tiered overrides live in components) ------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .css-flake, .dot-pulse, .hint-drop { animation: none !important; }
+  .btn-shine::after { display: none; }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
